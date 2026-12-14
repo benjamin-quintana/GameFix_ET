@@ -12,7 +12,7 @@ import cl.duoc.gamefix.model.EstadoReparacion;
 import cl.duoc.gamefix.model.IGarantizable;
 import cl.duoc.gamefix.model.PCGamer;
 import cl.duoc.gamefix.model.TipoDispositivo;
-import cl.duoc.gamefix.repository.RepositoryService;
+import cl.duoc.gamefix.repository.RepositoryDispositivo;
 import cl.duoc.gamefix.util.Formato;
 import cl.duoc.gamefix.util.Validaciones;
 import javafx.beans.property.SimpleObjectProperty;
@@ -30,7 +30,7 @@ import javafx.scene.control.TextField;
 /** Controlador de la ventana principal: coordina formularios, tablas y mensajes con ReparacionService. */
 public class MainController {
 
-    private final RepositoryService service = new RepositoryService(
+    private final RepositoryDispositivo repo = new RepositoryDispositivo(
             new ClienteDAOMySql(),
             new DispositivoDAOMySql()
     );
@@ -149,13 +149,13 @@ public class MainController {
 
         try {
             if (dispositivoEnEdicion == null) {
-                service.registrarDispositivo(dispositivo);
+                repo.registrarDispositivo(dispositivo);
                 cargarDispositivos();
                 limpiarFormularioDispositivo();
                 mostrarExito("Dispositivo " + dispositivo.getCodigo() + " registrado en estado Recibido. Costo estimado: "
                         + Formato.pesos(dispositivo.calcularCostoReparacion()) + ".");
             } else {
-                service.actualizarDispositivo(dispositivo);
+                repo.actualizarDispositivo(dispositivo);
                 cargarDispositivos();
                 limpiarFormularioDispositivo();
                 mostrarExito("Dispositivo " + dispositivo.getCodigo() + " actualizado correctamente.");
@@ -221,7 +221,7 @@ public class MainController {
         }
 
         try {
-            EstadoReparacion nuevoEstado = service.avanzarEstado(seleccionado.getCodigo());
+            EstadoReparacion nuevoEstado = repo.avanzarEstado(seleccionado.getCodigo());
             if (dispositivoEnEdicion != null && dispositivoEnEdicion.getCodigo().equals(seleccionado.getCodigo())) {
                 limpiarFormularioDispositivo();
             }
@@ -241,7 +241,7 @@ public class MainController {
         }
 
         try {
-            service.activarGarantiaExtendida(seleccionado.getCodigo());
+            repo.activarGarantiaExtendida(seleccionado.getCodigo());
             if (dispositivoEnEdicion != null && dispositivoEnEdicion.getCodigo().equals(seleccionado.getCodigo())) {
                 limpiarFormularioDispositivo();
             }
@@ -261,7 +261,7 @@ public class MainController {
         }
 
         try {
-            service.eliminarDispositivo(seleccionado.getCodigo());
+            repo.eliminarDispositivo(seleccionado.getCodigo());
             if (dispositivoEnEdicion != null && dispositivoEnEdicion.getCodigo().equals(seleccionado.getCodigo())) {
                 limpiarFormularioDispositivo();
             }
@@ -298,12 +298,12 @@ public class MainController {
 
         try {
             if (clienteEnEdicion == null) {
-                service.registrarCliente(cliente);
+                repo.registrarCliente(cliente);
                 cargarClientes();
                 limpiarFormularioCliente();
                 mostrarExito("Cliente " + cliente.getNombre() + " (" + cliente.getRut() + ") registrado.");
             } else {
-                service.actualizarCliente(cliente);
+                repo.actualizarCliente(cliente);
                 cargarClientes();
                 cargarDispositivos();
                 limpiarFormularioCliente();
@@ -342,7 +342,7 @@ public class MainController {
         }
 
         try {
-            service.eliminarCliente(seleccionado.getRut());
+            repo.eliminarCliente(seleccionado.getRut());
             if (clienteEnEdicion != null && clienteEnEdicion.getRut().equals(seleccionado.getRut())) {
                 limpiarFormularioCliente();
             }
@@ -466,7 +466,7 @@ public class MainController {
 
     private void cargarDispositivos() {
         try {
-            tablaDispositivos.setItems(FXCollections.observableArrayList(service.listarDispositivos()));
+            tablaDispositivos.setItems(FXCollections.observableArrayList(repo.listarDispositivos()));
             tablaDispositivos.refresh();
         } catch (PersistenciaException e) {
             tablaDispositivos.getItems().clear();
@@ -476,7 +476,7 @@ public class MainController {
 
     private void cargarClientes() {
         try {
-            var clientes = FXCollections.observableArrayList(service.listarClientes());
+            var clientes = FXCollections.observableArrayList(repo.listarClientes());
             tablaClientes.setItems(clientes);
             tablaClientes.refresh();
             cbCliente.setItems(clientes);

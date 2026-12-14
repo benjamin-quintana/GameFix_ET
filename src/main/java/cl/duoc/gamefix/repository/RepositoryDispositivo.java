@@ -13,7 +13,7 @@ import cl.duoc.gamefix.model.TipoDispositivo;
 import java.util.List;
 
 /** Coordina las reglas de negocio de GameFix antes de persistir en base de datos. */
-public class RepositoryService {
+public class RepositoryDispositivo {
 
     // Constantes de negocio definidas en la propuesta (R2 y R3)
     private static final int MAX_DISPOSITIVOS_POR_CLIENTE = 3;
@@ -23,7 +23,7 @@ public class RepositoryService {
     private final ClienteDAO clienteDAO;
     private final DispositivoDAO dispositivoDAO;
 
-    public RepositoryService(ClienteDAO clienteDAO, DispositivoDAO dispositivoDAO) {
+    public RepositoryDispositivo(ClienteDAO clienteDAO, DispositivoDAO dispositivoDAO) {
         this.clienteDAO = clienteDAO;
         this.dispositivoDAO = dispositivoDAO;
     }
