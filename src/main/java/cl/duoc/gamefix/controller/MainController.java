@@ -12,7 +12,7 @@ import cl.duoc.gamefix.model.EstadoReparacion;
 import cl.duoc.gamefix.model.IGarantizable;
 import cl.duoc.gamefix.model.PCGamer;
 import cl.duoc.gamefix.model.TipoDispositivo;
-import cl.duoc.gamefix.service.ReparacionService;
+import cl.duoc.gamefix.repository.RepositoryService;
 import cl.duoc.gamefix.util.Formato;
 import cl.duoc.gamefix.util.Validaciones;
 import javafx.beans.property.SimpleObjectProperty;
@@ -30,7 +30,7 @@ import javafx.scene.control.TextField;
 /** Controlador de la ventana principal: coordina formularios, tablas y mensajes con ReparacionService. */
 public class MainController {
 
-    private final ReparacionService service = new ReparacionService(
+    private final RepositoryService service = new RepositoryService(
             new ClienteDAOMySql(),
             new DispositivoDAOMySql()
     );
