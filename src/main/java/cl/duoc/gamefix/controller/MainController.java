@@ -27,7 +27,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
-/** Controlador de la ventana principal: coordina formularios, tablas y mensajes con ReparacionService. */
+//Controlador de la ventana principal: coordina formularios, tablas y mensajes con RepositoryDispositivo.
 public class MainController {
 
     private final RepositoryDispositivo repo = new RepositoryDispositivo(
@@ -134,7 +134,7 @@ public class MainController {
     }
 
     // =====================================================================
-    // ACCIONES DE DISPOSITIVOS
+    // MÉTODOS DE DISPOSITIVOS
     // =====================================================================
 
     @FXML
@@ -177,7 +177,8 @@ public class MainController {
         cbTipo.setValue(seleccionado.getTipo());
         cbTipo.setDisable(true);
         txtCodigo.setText(seleccionado.getCodigo());
-        txtCodigo.setDisable(true); // Regla C5: el código es inmodificable después del registro
+        txtCodigo.setDisable(true);
+        //el código es inmodificable después del registro
 
         cbCliente.setValue(seleccionado.getCliente());
         txtMarca.setText(seleccionado.getMarca());
@@ -185,7 +186,7 @@ public class MainController {
         txtAnioFabricacion.setText(String.valueOf(seleccionado.getAnioFabricacion()));
         txtPeso.setText(String.valueOf(seleccionado.getPeso()));
 
-        // Habilita solo el estado actual y el siguiente válido según regla C6
+        // Habilita solo el estado actual y el siguiente válido.
         EstadoReparacion actual = seleccionado.getEstado();
         EstadoReparacion siguiente = actual.siguiente();
         if (siguiente != null) {
@@ -279,9 +280,10 @@ public class MainController {
     }
 
     // =====================================================================
-    // ACCIONES DE CLIENTES
+    // MÉTODOS DE CLIENTES
     // =====================================================================
 
+    //Se recargan también los dispositivos para que se actualice el nombre del cliente en la tabla principal.
     @FXML
     private void onRegistrarCliente() {
         Cliente cliente;

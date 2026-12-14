@@ -12,10 +12,10 @@ import cl.duoc.gamefix.model.TipoDispositivo;
 
 import java.util.List;
 
-/** Coordina las reglas de negocio de GameFix antes de persistir en base de datos. */
+// Coordina las reglas de negocio de GameFix antes de persistir en base de datos.
 public class RepositoryDispositivo {
 
-    // Constantes de negocio definidas en la propuesta (R2 y R3)
+    //Constantes de negocio definidas en la propuesta.
     private static final int MAX_DISPOSITIVOS_POR_CLIENTE = 3;
     private static final int MAX_CONSOLAS_ACTIVAS = 5;
     private static final int MAX_PC_GAMER_ACTIVOS = 5;
@@ -63,7 +63,7 @@ public class RepositoryDispositivo {
         return dispositivoDAO.obtenerTodos();
     }
 
-    // Valida unicidad de código (C5), cupo por cliente (R2) y capacidad por tipo (R3)
+    //Valida unicidad de código, cupo por cliente y capacidad por tipo.
     public void registrarDispositivo(Dispositivo nuevo) throws PersistenciaException, ReglaNegocioException {
         if (dispositivoDAO.buscarPorCodigo(nuevo.getCodigo()) != null) {
             throw new ReglaNegocioException("El código " + nuevo.getCodigo() + " ya está registrado.");
@@ -73,12 +73,12 @@ public class RepositoryDispositivo {
         validarLimiteCliente(existentes, nuevo.getCliente(), null);
         validarCapacidadPorTipo(existentes, nuevo.getTipo());
 
-        // C6: todo dispositivo nuevo se registra obligatoriamente en estado Recibido
+        //Todo dispositivo nuevo se registra obligatoriamente en estado Recibido.
         nuevo.setEstado(EstadoReparacion.RECIBIDO);
         dispositivoDAO.insertar(nuevo);
     }
 
-    // Valida inmutabilidad de código/tipo (C5), orden de estados (C6) y límite R2 si cambia el cliente
+    //Valida inmutabilidad de código/tipo, orden de estados y límite si cambia el cliente.
     public void actualizarDispositivo(Dispositivo modificado) throws PersistenciaException, ReglaNegocioException {
         Dispositivo actual = dispositivoDAO.buscarPorCodigo(modificado.getCodigo());
         if (actual == null) {
@@ -99,7 +99,7 @@ public class RepositoryDispositivo {
         dispositivoDAO.actualizar(modificado);
     }
 
-    // Avanza un paso en el ciclo Recibido -> Diagnosticado -> En reparación -> Reparado -> Entregado (C6)
+    //Avanza un paso en el ciclo Recibido -> Diagnosticado -> En reparación -> Reparado -> Entregado.
     public EstadoReparacion avanzarEstado(String codigo) throws PersistenciaException, ReglaNegocioException {
         Dispositivo dispositivo = dispositivoDAO.buscarPorCodigo(codigo);
         if (dispositivo == null) {
@@ -114,7 +114,7 @@ public class RepositoryDispositivo {
         return siguiente;
     }
 
-    // Activa garantía extendida evaluando polimórficamente IGarantizable (C3)
+    //Activa garantía extendida evaluando polimórficamente IGarantizable.
     public void activarGarantiaExtendida(String codigo) throws PersistenciaException, ReglaNegocioException {
         Dispositivo dispositivo = dispositivoDAO.buscarPorCodigo(codigo);
         if (dispositivo == null) {
@@ -133,7 +133,7 @@ public class RepositoryDispositivo {
         dispositivoDAO.eliminar(codigo);
     }
 
-    // Regla R2: máximo 3 dispositivos asociados por cliente
+    //Máximo 3 dispositivos asociados por cliente.
     private void validarLimiteCliente(List<Dispositivo> existentes, Cliente cliente, String codigoExcluido)
             throws ReglaNegocioException {
         long dispositivosCliente = existentes.stream()
@@ -147,7 +147,7 @@ public class RepositoryDispositivo {
         }
     }
 
-    // Regla R3: máximo 5 consolas y 5 PC Gamer que no estén en estado Entregado
+    //Máximo 5 consolas y 5 PC Gamer que no estén en estado Entregado.
     private void validarCapacidadPorTipo(List<Dispositivo> existentes, TipoDispositivo tipo)
             throws ReglaNegocioException {
         long activosTipo = existentes.stream()

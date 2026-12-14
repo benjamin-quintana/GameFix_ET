@@ -5,7 +5,7 @@ import cl.duoc.gamefix.model.Cliente;
 
 import java.util.List;
 
-/** Contrato de persistencia para la entidad Cliente. */
+// Contrato de persistencia para la clase Cliente.
 public interface ClienteDAO {
 
     List<Cliente> obtenerTodos() throws PersistenciaException;

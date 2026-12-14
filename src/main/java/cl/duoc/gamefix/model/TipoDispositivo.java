@@ -2,7 +2,7 @@ package cl.duoc.gamefix.model;
 
 import cl.duoc.gamefix.exception.ValidacionException;
 
-/** Tipos de dispositivos gamer atendidos en GameFix. */
+//Tipos de dispositivos gamer atendidos en GameFix.
 public enum TipoDispositivo {
     CONSOLA(1, "Consola", "consolas", "GF-C"),
     PC_GAMER(2, "PC Gamer", "PC Gamer", "GF-P");

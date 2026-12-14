@@ -3,7 +3,7 @@ package cl.duoc.gamefix.model;
 import cl.duoc.gamefix.exception.ReglaNegocioException;
 import cl.duoc.gamefix.util.Validaciones;
 
-/** Consola de videojuegos recibida para reparación (C1, C2, C3). */
+// Consola de videojuegos recibida para reparación.
 public class Consola extends Dispositivo implements IGarantizable {
 
     private int almacenamientoGb;
@@ -52,6 +52,7 @@ public class Consola extends Dispositivo implements IGarantizable {
         this.garantiaExtendida = garantiaExtendida;
     }
 
+    //Tarifa base de $25.000, si viene sin control original se suman $10.000 por revisión o pruebas.
     @Override
     public double calcularCostoReparacion() {
         return 25000 + (controlOriginal ? 0 : 10000);

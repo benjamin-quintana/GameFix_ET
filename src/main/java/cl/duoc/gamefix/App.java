@@ -7,7 +7,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/** Punto de entrada de la interfaz gráfica JavaFX de GameFix. */
+// Punto de entrada de la interfaz gráfica JavaFX de GameFix.
 public class App extends Application {
 
     @Override

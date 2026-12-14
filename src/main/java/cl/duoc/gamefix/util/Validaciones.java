@@ -5,7 +5,7 @@ import cl.duoc.gamefix.model.TipoDispositivo;
 
 import java.util.regex.Pattern;
 
-/** Validaciones reutilizables; devuelven el dato limpio o lanzan ValidacionException. */
+//Validaciones reutilizables; devuelven el dato limpio o lanzan ValidacionException.
 public final class Validaciones {
 
     private static final Pattern PATRON_CODIGO = Pattern.compile("GF-[CP]-\\d{4}");
@@ -87,6 +87,7 @@ public final class Validaciones {
         return limpio;
     }
 
+    //Quita puntos y guion para validar el formato y lo devuelve estandarizado como 12345678-9.
     public static String rut(String valor) {
         if (valor == null || valor.isBlank()) {
             throw new ValidacionException("RUT: es obligatorio.");

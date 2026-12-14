@@ -11,7 +11,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Implementación JDBC en MySQL para administrar clientes. */
+// Implementación JDBC en MySQL para administrar clientes.
 public class ClienteDAOMySql implements ClienteDAO {
 
     @Override

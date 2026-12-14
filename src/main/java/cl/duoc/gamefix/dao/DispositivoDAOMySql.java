@@ -17,7 +17,8 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Implementación JDBC en MySQL para la jerarquía polimórfica Dispositivo. */
+//Implementación JDBC en MySQL para la jerarquía polimórfica Dispositivo.
+//Como Consola y PCGamer se guardan en una misma tabla 'dispositivo', los campos que no corresponden al tipo seleccionado se envían en NULL.
 public class DispositivoDAOMySql implements DispositivoDAO {
 
     private static final String SQL_BASE =

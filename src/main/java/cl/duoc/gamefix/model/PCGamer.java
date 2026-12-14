@@ -5,7 +5,7 @@ import cl.duoc.gamefix.util.Validaciones;
 
 import java.time.Year;
 
-/** Computador gamer recibido para reparación (C1, C2, C3). */
+//Computador gamer recibido para reparación.
 public class PCGamer extends Dispositivo implements IGarantizable {
 
     private int ramGb;
@@ -53,6 +53,7 @@ public class PCGamer extends Dispositivo implements IGarantizable {
         this.garantiaExtendida = garantiaExtendida;
     }
 
+    //Tarifa base de Base de $30.000 más $2.000 por cada GB de RAM instalada.
     @Override
     public double calcularCostoReparacion() {
         return 30000 + 2000.0 * ramGb;
@@ -63,6 +64,7 @@ public class PCGamer extends Dispositivo implements IGarantizable {
         return garantiaExtendida;
     }
 
+    //Solo se permite activar garantía extendida en equipos con máximo 2 años de antigüedad.
     @Override
     public void activarGarantiaExtendida() throws ReglaNegocioException {
         if (!coberturaAdicional) {

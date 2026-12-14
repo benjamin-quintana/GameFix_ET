@@ -5,7 +5,7 @@ import cl.duoc.gamefix.util.Validaciones;
 import java.time.Year;
 import java.util.Objects;
 
-/** Dispositivo gamer ingresado al servicio técnico GameFix (C1, C2). */
+// Dispositivo gamer ingresado al servicio técnico GameFix.
 public abstract class Dispositivo {
 
     private final TipoDispositivo tipo;

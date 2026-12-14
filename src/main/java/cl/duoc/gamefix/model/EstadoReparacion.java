@@ -2,7 +2,7 @@ package cl.duoc.gamefix.model;
 
 import cl.duoc.gamefix.exception.ValidacionException;
 
-/** Estados de reparación del dispositivo, en orden de avance (C6). */
+// Estados de reparación del dispositivo, en orden de avance.
 public enum EstadoReparacion {
     RECIBIDO(1, "Recibido"),
     DIAGNOSTICADO(2, "Diagnosticado"),

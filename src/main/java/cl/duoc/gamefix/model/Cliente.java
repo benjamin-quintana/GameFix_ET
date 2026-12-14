@@ -4,7 +4,7 @@ import cl.duoc.gamefix.util.Validaciones;
 
 import java.util.Objects;
 
-/** Cliente propietario de uno o más dispositivos gamer; se identifica por su RUT. */
+// Cliente propietario de uno o más dispositivos gamer; se identifica por su RUT.
 public class Cliente {
 
     private final String rut;

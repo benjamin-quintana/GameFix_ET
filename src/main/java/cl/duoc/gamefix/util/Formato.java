@@ -4,7 +4,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 
-/** Formatos de presentación. */
+// Formatos de presentación.
 public final class Formato {
 
     private static final Locale CHILE = Locale.forLanguageTag("es-CL");

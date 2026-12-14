@@ -2,7 +2,7 @@ package cl.duoc.gamefix.connection;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-
+// Probar conexion a MySQL.
 public class ProbarConexion {
 
     public static void main(String[] args) {

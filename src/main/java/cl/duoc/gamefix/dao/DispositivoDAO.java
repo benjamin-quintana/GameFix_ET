@@ -5,7 +5,7 @@ import cl.duoc.gamefix.model.Dispositivo;
 
 import java.util.List;
 
-/** Contrato de persistencia para los dispositivos gamer (Consola, PCGamer). */
+// Contrato de persistencia para los dispositivos gamer (Consola, PCGamer).
 public interface DispositivoDAO {
 
     List<Dispositivo> obtenerTodos() throws PersistenciaException;
